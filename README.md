@@ -56,8 +56,14 @@ and the DATE CHECK contains exactly the seven excluded stories.
   virtualenv without Pillow, with an empty output directory and a
   read-only copy of the repo — exit 0 and the output SHA-256 matches
   the committed `entry.png`.
-- Entry: `entry.png`, 1024×1024, 192,651 bytes,
-  SHA-256 `3242e9d858feb20d2efd0a15cea29f16d2bdec4bfe461e499dbfc1cb4159a883`.
+- Revision 27 Nov: hero 2 deck no longer names Khasab — the IRGC mine
+  claim stays in the Strait and the Khasab incident stays only in its
+  own ALSO item ("UKMTO: tanker hit off Khasab, 25 Nov [CL]"); `gen.py`
+  now asserts "khasab" never appears in hero 2 text. Hero 3 chart:
+  the red descending arrow is gone, replaced by a dark-green arrow
+  rising with the bars.
+- Entry: `entry.png`, 1024×1024, 194,184 bytes,
+  SHA-256 `386541fe9bd1e9addc216f40631487f51a75061cd0e7e1c018795931cd8134dd`.
 
 ## License
 

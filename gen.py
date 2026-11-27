@@ -53,7 +53,7 @@ HEROES = [
      "100TH EDITION \u00b7 GUSTS 60 MPH \u00b7 RESCHEDULED SAT 28 NOV, 08:30 ET"),
     ("2 \u00b7 STRAIT OF HORMUZ \u00b7 [CL]",
      "IRGC CLAIMS 2 TANKERS HIT BY MINES",
-     "Iran's Revolutionary Guard says two tankers exploded and burned after hitting sea mines near Khasab, Oman.",
+     "Iran's Revolutionary Guard says two tankers exploded and burned after hitting sea mines in the Strait, one a supertanker carrying over 2 million barrels.",
      "WHY IT MATTERS: The claim raises fears for the world's busiest oil chokepoint, and Brent crude rose to $93.8 a barrel.",
      "2M BARRELS ABOARD \u00b7 BRENT $93.8 (+0.9%) \u00b7 CLAIM UNVERIFIED"),
     ("3 \u00b7 GLOBAL MARKETS \u00b7 [C]",
@@ -348,10 +348,12 @@ def art_tariffs(d, w, h):
             (222, 76)]
     for bx, bh in bars:
         d.rectangle([bx, base - bh, bx + 24, base], fill=(34, 139, 34))
-    d.line([(10, base - 80), (262, base - 14)], fill=(178, 34, 34), width=3)
-    # arrow head
-    d.polygon([(262, base - 14), (246, base - 20), (250, base - 6)],
-              fill=(178, 34, 34))
+    # rising green arrow, same direction as the bars (markets rebound);
+    # dark green so it stays visible where it crosses the bars
+    d.line([(10, base - 14), (262, base - 80)], fill=(16, 96, 16), width=3)
+    # arrow head, pointing up-right
+    d.polygon([(262, base - 80), (248, base - 69), (245, base - 83)],
+              fill=(16, 96, 16))
     # containers at the bottom
     for cx, col in [(16, (178, 34, 34)), (64, (28, 52, 96)), (112, (201, 162, 39)),
                     (160, (14, 110, 110)), (208, (90, 90, 90))]:
@@ -691,6 +693,11 @@ def render():
     check("inflows" not in all_text, "Bitcoin must not say inflows")
     check("grandmaster of politics" in all_text,
           "Kushner quote must be 'grandmaster of politics'")
+    # hero 2 must not mix the IRGC mine claim with the UKMTO Khasab
+    # incident (25 Nov): "Khasab" belongs only to its own ALSO item
+    hero2_text = " ".join(HEROES[1]).lower()
+    check("khasab" not in hero2_text,
+          "hero 2 must not mention Khasab")
     # hero stats must not repeat inside ALSO
     for h in HEROES:
         for token in ("60 MPH", "2M BARRELS", "STOXX +1.6%"):
